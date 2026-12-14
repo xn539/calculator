@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Noto Sans SC", sans-serif;
+  background: #0c0c14;
+  color: #f7f5ff;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(104 69 190 / 16%), transparent 36%),
+    radial-gradient(ellipse at 83% 86%, rgb(45 111 149 / 12%), transparent 32%),
+    #0c0c14;
+}
+
+.calculator {
+  width: min(100%, 390px);
+  padding: 22px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 30px;
+  background: linear-gradient(155deg, #1d1b29 0%, #171620 58%, #14131c 100%);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 48%), inset 0 1px rgb(255 255 255 / 5%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  color: #d7d2e7;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(183 156 255 / 28%);
+  border-radius: 10px;
+  background: rgb(145 108 236 / 15%);
+  color: #c6adff;
+  font-family: "DM Mono", monospace;
+  font-size: 18px;
+}
+
+.mode {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 5%);
+  color: #9c97aa;
+  font-size: 11px;
+}
+
+.display {
+  display: flex;
+  min-height: 188px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 26px 4px 24px;
+  text-align: right;
+}
+
+.expression {
+  min-height: 24px;
+  max-width: 100%;
+  overflow: hidden;
+  color: #898496;
+  font-family: "DM Mono", monospace;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: #f8f6ff;
+  font-family: "DM Mono", monospace;
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+.key {
+  min-width: 0;
+  aspect-ratio: 1.2;
+  border: 1px solid rgb(255 255 255 / 4%);
+  border-radius: 19px;
+  background: #262530;
+  color: #f3f1fa;
+  cursor: pointer;
+  font: 500 21px "DM Sans", "Noto Sans SC", sans-serif;
+  transition: background 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:hover {
+  background: #33313f;
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key:focus-visible {
+  outline: 2px solid #c0a3ff;
+  outline-offset: 3px;
+}
+
+.key-utility {
+  background: #34313e;
+  color: #c8c3d3;
+  font-size: 16px;
+}
+
+.key-operator {
+  background: #302943;
+  color: #c4a6ff;
+  font-size: 23px;
+}
+
+.key-operator:hover {
+  background: #403456;
+}
+
+.key-zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  text-align: left;
+  padding-left: 27px;
+}
+
+.key-equals {
+  border-color: transparent;
+  background: linear-gradient(145deg, #a989f3, #8062dc);
+  box-shadow: 0 8px 20px rgb(126 93 214 / 23%);
+  color: #fff;
+  font-size: 25px;
+}
+
+.key-equals:hover {
+  background: linear-gradient(145deg, #b69af7, #9276e9);
+}
+
+.hint {
+  margin: 18px 0 0;
+  color: #777383;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 18px;
+    border-radius: 25px;
+  }
+
+  .keypad {
+    gap: 9px;
+  }
+
+  .key {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

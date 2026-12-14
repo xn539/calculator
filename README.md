@@ -1,2 +1,14 @@
-# calculator
-A responsive Chinese web calculator built with vanilla HTML, CSS, and JavaScript.
+# 中文网页计算器
+
+一个无需安装依赖的响应式网页计算器，使用原生 HTML、CSS 和 JavaScript 实现。
+
+## 使用
+
+直接在浏览器中打开 `index.html` 即可。
+
+## 功能
+
+- 加、减、乘、除及连续运算
+- 百分比、正负切换、小数输入、退格和清除
+- 支持键盘输入：数字、`+`、`-`、`*`、`/`、`.`、`Enter`、`Escape`、`Backspace`
+- 适配窄屏与桌面显示
